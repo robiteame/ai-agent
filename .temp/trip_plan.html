@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出行规划 - 成都九兴大道到太古里</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .route-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .steps {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .step::before {
+            content: "";
+            position: absolute;
+            left: -20px;
+            top: 20px;
+            width: 4px;
+            height: calc(100% - 40px);
+            background: #667eea;
+            border-radius: 2px;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: -35px;
+            top: 15px;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .weather-icon {
+            font-size: 2em;
+        }
+        
+        .weather-text {
+            flex: 1;
+        }
+        
+        .weather-temp {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .weather-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .summary {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .summary strong {
+            color: #856404;
+        }
+        
+        @media (max-width: 600px) {
+            .route-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 出行规划</h1>
+            <p>明天上午10点 · 成都九兴大道 → 成都太古里</p>
+        </div>
+
+        <!-- 天气信息卡片 -->
+        <div class="card">
+            <div class="card-title">🌤️ 天气状况</div>
+            <div class="weather-info">
+                <div class="weather-icon">☁️</div>
+                <div class="weather-text">
+                    <div class="weather-temp">23℃</div>
+                    <div class="weather-desc">多云，北风1-3级</div>
+                </div>
+            </div>
+            <p style="color: #666; font-size: 0.9em;">天气晴朗适合出行，建议携带轻薄外套</p>
+        </div>
+
+        <!-- 公共交通方案 -->
+        <div class="card">
+            <div class="card-title">🚇 公共交通方案（推荐）</div>
+            <div class="route-info">
+                <div class="info-item">
+                    <div class="info-label">总时长</div>
+                    <div class="info-value">约65分钟</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">步行距离</div>
+                    <div class="info-value">796米</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">费用</div>
+                    <div class="info-value">约5元</div>
+                </div>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>地铁5号线</strong><br>
+                    从九兴大道站上车，乘坐至中医大·省医院站<br>
+                    <span style="color: #666; font-size: 0.9em;">途经：科园、高升桥、省骨科医院、青羊宫</span>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>换乘地铁2号线</strong><br>
+                    在中医大·省医院站换乘2号线，前往春熙路站<br>
+                    <span style="color: #666; font-size: 0.9em;">途经：通惠门、人民公园、天府广场</span>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>步行到达</strong><br>
+                    从春熙路站C口出站，步行约517米到达太古里
+                </div>
+            </div>
+            
+            <a href="amapuri://workInAmap/createWithToken?polymericId=mcp_1cde2dc60dae40fb92c7fff710d9d7f4&from=MCP" 
+               target="_blank" 
+               class="btn">
+               📍 在高德地图查看路线
+            </a>
+        </div>
+
+        <!-- 打车方案 -->
+        <div class="card">
+            <div class="card-title">🚕 打车方案</div>
+            <div class="route-info">
+                <div class="info-item">
+                    <div class="info-label">预计时间</div>
+                    <div class="info-value">约15分钟</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">行驶距离</div>
+                    <div class="info-value">6.9公里</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">预估费用</div>
+                    <div class="info-value">约25元</div>
+                </div>
+            </div>
+            
+            <div class="summary">
+                <strong>💡 温馨提示：</strong> 打车是最快捷的方式，但早晚高峰可能会有拥堵。建议预留充足时间。
+            </div>
+            
+            <a href="amapuri://drive/takeTaxi?sourceApplication=amapplatform&slat=30.621054&slon=104.039102&sname=%E6%88%90%E9%83%BD%E4%B9%9D%E5%85%B4%E5%A4%A7%E9%81%93&dlon=104.083809&dlat=30.653358&dname=%E6%88%90%E9%83%BD%E5%A4%AA%E5%8F%A4%E9%87%8C" 
+               target="_blank" 
+               class="btn btn-secondary">
+               🚖 立即叫车
+            </a>
+        </div>
+
+        <!-- 位置展示 -->
+        <div class="card">
+            <div class="card-title">📍 行程位置</div>
+            <p style="color: #666; margin-bottom: 15px;">起点：成都市武侯区九兴大道</p>
+            <p style="color: #666; margin-bottom: 15px;">终点：成都市锦江区太古里</p>
+            
+            <a href="amapuri://workInAmap/createWithToken?polymericId=mcp_1cde2dc60dae40fb92c7fff710d9d7f4&from=MCP" 
+               target="_blank" 
+               class="btn">
+               🗺️ 在高德地图查看详情
+            </a>
+        </div>
+    </div>
+</body>
+</html>

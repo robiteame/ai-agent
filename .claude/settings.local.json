@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir mcp_clients /s)",
+      "Bash(pip install:*)",
+      "Bash(python web_search_agent.py)",
+      "Bash(python minimal_search_test.py)",
+      "Bash(python conceptual_agent_demo.py)",
+      "Bash(python \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\\\\mcp_clients\\\\stdio\\\\mcp_playwright_client.py\")",
+      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python -c \"import sys; print\\('Current working directory:', sys.path[0]\\); print\\('App module path exists:', __import__\\('os'\\).path.exists\\('app/common.py'\\)\\)\")",
+      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python \"mcp_clients\\\\stdio\\\\mcp_playwright_client.py\")",
+      "Bash(npx @playwright/mcp@latest --help)",
+      "Bash(npx playwright:*)",
+      "Bash(playwright install:*)",
+      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python test_mcp_connection_only.py)",
+      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python mcp_playwright_client_fixed.py)"
+    ]
+  }
+}

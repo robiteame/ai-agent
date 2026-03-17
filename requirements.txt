@@ -1,0 +1,10 @@
+langchain-experimental
+pydantic
+langchain-community
+langchain>=1.2.10
+langchain-core
+langgraph
+langchain-ollama
+dashscope
+numpy
+pandas
