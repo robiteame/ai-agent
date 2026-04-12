@@ -13,7 +13,9 @@
       "Bash(npx playwright:*)",
       "Bash(playwright install:*)",
       "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python test_mcp_connection_only.py)",
-      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python mcp_playwright_client_fixed.py)"
+      "Bash(cd \"C:\\\\Users\\\\zhang\\\\Desktop\\\\DesktopDocument\\\\ai-agent\" && python mcp_playwright_client_fixed.py)",
+      "Bash(.venv/Scripts/python -c \"from langchain.agents import create_agent; print\\('ok'\\)\")",
+      "Bash(.venv/Scripts/python -c \"from langchain.agents import create_react_agent; print\\('ok'\\)\")"
     ]
   }
 }
